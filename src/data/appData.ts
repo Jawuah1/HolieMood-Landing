@@ -8,7 +8,8 @@ import {
 
 export const appData: AppData = {
 	title: "HolieMood",
-	description:"Discover Bible verses tailored to your emotions and life situations. Find divine guidance and comfort for every moment. Version 2.0 is here with Guided Breathwork and Audio Scriptures.",
+	headline: "Bible verses for how you feel",
+	description: "Find Scripture for anxiety, stress and hard days, then listen, reflect and breathe with it. Plus guided breathwork and audio Bible in version 2.0.",
 	logo: {
 		type: "image",
 		src: "/gradientText.png",

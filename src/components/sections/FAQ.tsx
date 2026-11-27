@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function FAQ({ items }: FAQProps) {
 	return (
-		<section className="py-24 relative">
+		<section id="faq" className="py-24 relative">
 			<div className="container mx-auto px-6 max-w-4xl">
 				<div className="text-center mb-16">
 					<h2 className="text-3xl md:text-4xl font-black text-brand-dark mb-4 tracking-tight">

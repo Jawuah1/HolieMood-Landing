@@ -3,6 +3,7 @@ import type { AppHeroProps } from "../../types/app";
 import logoImage from "../../assets/Light-modified-modified.png";
 
 export default function AppHero({
+	headline,
 	title,
 	description,
 	storeLinks,
@@ -38,7 +39,7 @@ export default function AppHero({
 				{/* Main Title */}
 				<h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-8 leading-[1.1]">
 					<span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-dark via-brand-primary to-brand-secondary">
-						{title}
+						{headline ?? title}
 					</span>
 				</h1>
 

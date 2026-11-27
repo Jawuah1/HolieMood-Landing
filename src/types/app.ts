@@ -46,6 +46,7 @@ export interface SocialLinksProps {
 }
 
 export interface AppData {
+	headline?: string;
 	title: string;
 	description: string;
 	screenshots: {
@@ -77,6 +78,7 @@ export interface LightboxProps {
 }
 
 export interface AppHeroProps {
+	headline?: string;
 	title: string;
 	description: string;
 	storeLinks: StoreLinks;

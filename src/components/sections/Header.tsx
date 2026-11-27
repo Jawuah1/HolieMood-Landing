@@ -36,24 +36,16 @@ const Header: React.FC = () => {
 
 				{/* Navigation Links */}
 				<nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-600">
-					<a 
-						href="/privacy" 
-						className="hover:text-brand-primary transition-colors"
+					<a href="/#features" className="hover:text-brand-primary transition-colors">Features</a>
+					<a href="/#screenshots" className="hover:text-brand-primary transition-colors">Screenshots</a>
+					<a href="/#faq" className="hover:text-brand-primary transition-colors">FAQ</a>
+					<a
+						href={appData.storeLinks.apple}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="rounded-full bg-brand-dark px-5 py-2 text-white hover:bg-black transition-colors"
 					>
-						Privacy
-					</a>
-					<a 
-						href="/terms" 
-						className="hover:text-brand-primary transition-colors"
-					>
-						Terms
-					</a>
-					<div className="h-4 w-px bg-gray-200"></div>
-					<a 
-						href="/delete-data" 
-						className="text-gray-500 hover:text-brand-dark transition-colors"
-					>
-						Data
+						Download
 					</a>
 				</nav>
 			</div>

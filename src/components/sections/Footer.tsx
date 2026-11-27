@@ -29,6 +29,9 @@ const Footer: React.FC = () => {
 						<a href="/terms" className="hover:text-brand-primary transition-colors">
 							Terms of Service
 						</a>
+						<a href="/delete-data" className="hover:text-brand-primary transition-colors">
+							Delete Your Data
+						</a>
 					</div>
 				</div>
 			</div>

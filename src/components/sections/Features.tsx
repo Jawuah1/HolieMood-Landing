@@ -2,7 +2,7 @@ import type { FeaturesProps } from "types/app";
 
 export default function Features({ features }: FeaturesProps) {
 	return (
-		<section className="py-24 relative">
+		<section id="features" className="py-24 relative">
 			<div className="container mx-auto px-6">
 				<div className="text-center mb-16 max-w-2xl mx-auto">
 					<h2 className="text-3xl md:text-4xl font-black text-brand-dark mb-4 tracking-tight">

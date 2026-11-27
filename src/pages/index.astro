@@ -9,6 +9,7 @@ import SocialLinks from "@components/social/SocialLinks";
 import { appData } from "../data/appData";
 
 const {
+	headline,
 	title,
 	description,
 	screenshots,
@@ -22,7 +23,7 @@ const {
 
 <Layout title={title} description={description}>
   <main class="min-h-screen">
-    <AppHero title={title} description={description} storeLinks={storeLinks} logo={logo} />
+    <AppHero headline={headline} title={title} description={description} storeLinks={storeLinks} logo={logo} />
 
     <Screenshots images={screenshots} client:load />
 

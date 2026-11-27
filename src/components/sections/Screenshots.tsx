@@ -9,15 +9,15 @@ export default function Screenshots({ images }: ScreenshotsProps) {
 	const currentImages = images[activeDevice];
 
 	return (
-		<section className="py-12 md:py-24 relative overflow-hidden">
+		<section id="screenshots" className="py-12 md:py-24 relative overflow-hidden">
 			<div className="container mx-auto px-6">
 				<div className="flex flex-col md:flex-row items-end justify-between gap-6 mb-12">
 					<div className="max-w-xl">
 						<h2 className="text-3xl md:text-4xl font-black text-brand-dark mb-4 tracking-tight">
-							A beautiful <span className="text-brand-primary">experience</span>
+							See it in <span className="text-brand-primary">action</span>
 						</h2>
 						<p className="text-gray-600 text-lg">
-							Designed with care to provide the best user experience.
+							Scripture for how you feel, guided breathwork, the Bible reader and your milestones.
 						</p>
 					</div>
 					{/* Tablet toggle temporarily hidden */}
