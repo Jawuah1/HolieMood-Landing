@@ -2,10 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": [
-          "4WW7FLZ349.com.jesseawuah.readmeapp",
-          "PW92NL2XWB.com.jesseawuah.readmeapp"
-        ],
+        "appIDs": ["PW92NL2XWB.com.jesseawuah.readmeapp"],
         "components": [
           { "/": "/join", "comment": "Group invite links" },
           { "/": "/join/*", "comment": "Group invite links" },
