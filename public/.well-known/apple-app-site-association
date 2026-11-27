@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4WW7FLZ349.com.jesseawuah.readmeapp"],
+        "components": [
+          { "/": "/join", "comment": "Group invite links" },
+          { "/": "/join/*", "comment": "Group invite links" },
+          { "/": "/invite", "comment": "Friend invite links" },
+          { "/": "/invite/*", "comment": "Friend invite links" }
+        ]
+      }
+    ]
+  }
+}

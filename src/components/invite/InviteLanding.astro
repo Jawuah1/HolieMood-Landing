@@ -1,0 +1,79 @@
+---
+/**
+ * Landing page for app invite links (https://holiemood.com/join/?code=… and
+ * /invite/?code=…). With HolieMood installed, iOS universal links / Android
+ * app links open the app directly and this page is never shown. Without it,
+ * people see the code, an "Open in HolieMood" button (works if the app was
+ * installed after the link was sent) and the store buttons.
+ */
+export interface Props {
+	kind: "group" | "friend";
+}
+const { kind } = Astro.props;
+const copy =
+	kind === "group"
+		? {
+				eyebrow: "Group invite",
+				title: "You're invited to a group on HolieMood",
+				body: "HolieMood groups are small, kind spaces for Bible study and prayer. Open the invite in the app to join.",
+				appPath: "community/join",
+				codeHint: "Or open HolieMood, go to Community → Messages → “Have a group invite code?” and enter:",
+			}
+		: {
+				eyebrow: "Friend invite",
+				title: "A friend wants to check in with you on HolieMood",
+				body: "Friends on HolieMood see how each other are doing and send encouragement. Open the invite in the app to connect.",
+				appPath: "community/invite",
+				codeHint: "Or open HolieMood, go to Community → Add friends and enter this code:",
+			};
+const appStore = "https://apps.apple.com/us/app/holiemood/id6744375696";
+const playStore = "https://play.google.com/store/apps/details?id=com.jesseawuah.readmeapp";
+---
+
+<main class="flex min-h-screen items-center justify-center bg-[#FBF6F1] px-5 py-16" data-app-path={copy.appPath}>
+	<div class="w-full max-w-md rounded-[28px] border border-[#EADFD4] bg-white p-8 text-center shadow-sm">
+		<p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#A8401A]">{copy.eyebrow}</p>
+		<h1 class="mb-3 text-2xl font-extrabold leading-tight text-[#2A1A10]">{copy.title}</h1>
+		<p class="mb-7 text-base leading-relaxed text-[#6B5B4E]">{copy.body}</p>
+
+		<a
+			id="open-app"
+			href={`holiemood://${copy.appPath}`}
+			class="mb-6 block rounded-full bg-[#FF7A3C] px-6 py-4 text-base font-bold text-[#2A1A10] transition hover:brightness-95"
+		>
+			Open in HolieMood
+		</a>
+
+		<div id="code-block" class="mb-7 hidden rounded-2xl bg-[#FFE9DB] px-4 py-4">
+			<p class="mb-2 text-sm leading-snug text-[#6B5B4E]">{copy.codeHint}</p>
+			<p id="code" class="select-all font-mono text-2xl font-bold tracking-[0.2em] text-[#2A1A10]"></p>
+		</div>
+
+		<p class="mb-3 text-sm font-semibold text-[#2A1A10]">Don't have HolieMood yet?</p>
+		<div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
+			<a href={appStore} class="rounded-full border border-[#EADFD4] px-5 py-3 text-sm font-bold text-[#2A1A10] hover:bg-[#FBF6F1]">App Store</a>
+			<a href={playStore} class="rounded-full border border-[#EADFD4] px-5 py-3 text-sm font-bold text-[#2A1A10] hover:bg-[#FBF6F1]">Google Play</a>
+		</div>
+		<p class="mt-6 text-xs leading-relaxed text-[#8A7A6D]">After installing, tap the invite link again. Invites last 7 days.</p>
+	</div>
+</main>
+
+<script>
+	// Static page: read the code from the URL and fill in the button and code.
+	const main = document.querySelector("main[data-app-path]");
+	const code = (new URLSearchParams(window.location.search).get("code") || "").trim();
+	if (main && code) {
+		const appPath = main.getAttribute("data-app-path");
+		const openApp = document.getElementById("open-app");
+		if (openApp) openApp.setAttribute("href", `holiemood://${appPath}?code=${encodeURIComponent(code)}`);
+		const clean = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+		// Group codes are 8 characters (shown as K7Q9-M2XP); friend codes are longer.
+		const shown = clean.length === 8 ? `${clean.slice(0, 4)}-${clean.slice(4)}` : code;
+		const codeEl = document.getElementById("code");
+		const block = document.getElementById("code-block");
+		if (codeEl && block) {
+			codeEl.textContent = shown;
+			block.classList.remove("hidden");
+		}
+	}
+</script>

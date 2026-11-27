@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jesseawuah.readmeapp",
+      "sha256_cert_fingerprints": [
+        "E3:E0:38:9A:40:B0:1B:35:67:84:B4:F7:E8:07:22:4E:43:29:3C:3B:06:71:5A:3E:16:BD:68:69:E6:FD:FE:91"
+      ]
+    }
+  }
+]
