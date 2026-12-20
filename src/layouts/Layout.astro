@@ -43,7 +43,7 @@ const { showFooter = true } = Astro.props;
   </head>
   <body class="bg-brand-light font-montserrat text-brand-dark antialiased selection:bg-brand-primary selection:text-white">
     <div class="mx-auto min-h-screen">
-      <Header />
+      <Header client:load />
       <PageAnimation client:load>
         <main>
           <slot />

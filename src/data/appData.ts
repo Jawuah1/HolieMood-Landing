@@ -1,4 +1,4 @@
-import { FiCpu, FiBook, FiZap ,FiHeart, FiWind, FiHeadphones } from "react-icons/fi";
+import { FiBook, FiHeart, FiWind, FiHeadphones, FiSun, FiEdit3 } from "react-icons/fi";
 import type { AppData } from "../types/app";
 import {
 	RiInstagramFill,
@@ -9,19 +9,20 @@ import {
 export const appData: AppData = {
 	title: "HolieMood",
 	headline: "Bible verses for how you feel",
-	description: "Find Scripture for anxiety, stress and hard days, then listen, reflect and breathe with it. Plus guided breathwork and audio Bible in version 2.0.",
+	description: "Find Scripture for anxiety, stress and hard days, then listen, reflect and breathe with guided breathwork and audio Bible.",
 	logo: {
 		type: "image",
 		src: "/gradientText.png",
 	},
 	screenshots: {
 		iphone: [
-			"screenshots/iphone/PadSnap_images/screenshot-1-App Screenshot_square.png",
-			"screenshots/iphone/PadSnap_images/screenshot-2-Hanged Up_square.png",
-			"screenshots/iphone/PadSnap_images/screenshot-3-App Screenshot_square.png",
-			"screenshots/iphone/PadSnap_images/screenshot-4-Hanged Up_square.png",
-			"screenshots/iphone/PadSnap_images/screenshot-5-App Screenshot_square.png",
-			"screenshots/iphone/PadSnap_images/screenshot-6-App Screenshot_square.png",
+			"screenshots/v3/01-scripture-for-your-mood.webp",
+			"screenshots/v3/02-mood-check-in.webp",
+			"screenshots/v3/03-guided-breath-prayer.webp",
+			"screenshots/v3/04-daily-scripture.webp",
+			"screenshots/v3/05-read-and-listen.webp",
+			"screenshots/v3/06-bible-study.webp",
+			"screenshots/v3/07-prayer-journal.webp",
 		],
 		ipad: [
 			"screenshots/ipad/ipad11home.png",
@@ -34,29 +35,34 @@ export const appData: AppData = {
 	},
 	features: [
 		{
-			title: "Emotional Scripture Matching",
-      description: "Get personalized Bible verses that match your current emotional state, helping you find spiritual comfort and guidance when you need it most.",
-      icon: FiHeart,
+			title: "Scripture for how you feel",
+			description: "Name what you're feeling in a short, guided check-in and get verses for anxiety, stress or a hard day in KJV, WEB, ASV or BSB.",
+			icon: FiHeart,
 		},
 		{
-			title: "Guided Breathwork",
-      description: "Calm your mind and spirit with our new guided breathwork sessions, designed to help you center yourself and connect with God.",
-      icon: FiWind,
+			title: "Guided breath prayer",
+			description: "Slow down with a breathing cue and a short prayer, designed to help you settle and be still before God.",
+			icon: FiWind,
 		},
 		{
-			title: "Immersive Audio Bible",
-      description: "Listen to the Word with enhanced audio quality. Now featuring the Berean Standard Bible (BSB) with full audio support for a deeper experience.",
-      icon: FiHeadphones,
+			title: "Start the day with Scripture",
+			description: "A new Today tab gives you a verse to start with, plus a simple plan for your check-in and breath prayer.",
+			icon: FiSun,
 		},
 		{
-			title: "AI-Powered Biblical Insights",
-      description: "Engage with an AI companion that provides deeper understanding of scriptures, answers faith-based questions, and offers spiritual guidance.",
-      icon: FiCpu,
+			title: "Read or listen",
+			description: "Read the Bible in the translation you prefer, or listen to the chapter with audio.",
+			icon: FiHeadphones,
 		},
 		{
-			title: "Personal Study Tools",
-      description: "Save your favorite verses, track your emotional journey, and access study notes to deepen your understanding of scripture.",
-      icon: FiBook,
+			title: "Understand any verse",
+			description: "Get the context behind a verse so you know what it meant, then reflect on what it means for you.",
+			icon: FiBook,
+		},
+		{
+			title: "Write out your prayers",
+			description: "Keep a private prayer journal alongside the verses that speak to you.",
+			icon: FiEdit3,
 		},
 	],
 	faqs: [
@@ -65,8 +71,8 @@ export const appData: AppData = {
 			answer: "HolieMood now features the Berean Standard Bible (BSB) with full audio support! We also offer King James Version (KJV), World English Bible (WEB), and American Standard Version (ASV). You can easily switch between translations based on your preference.",
 		},
 		{
-			question: "What is included in Version 2.0?",
-            answer: "Version 2.0 introduces Guided Breathwork to help you meditate and relax, enhanced audio quality for all verses, and the addition of the Berean Standard Bible (BSB) with complete audio support.",
+			question: "What's coming in Version 3.0?",
+            answer: "Version 3.0 is coming soon with a fresh new look, a Today tab with a daily verse and plan, a guided check-in for how you feel, breath prayers, a Bible study view that explains the context of a verse, and a prayer journal. We'll announce it here when it's ready.",
 		},
 		{
 			question: "How can I suggest new features or improvements for HolieMood?",
