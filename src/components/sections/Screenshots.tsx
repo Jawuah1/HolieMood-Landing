@@ -13,11 +13,14 @@ export default function Screenshots({ images }: ScreenshotsProps) {
 			<div className="container mx-auto px-6">
 				<div className="flex flex-col md:flex-row items-end justify-between gap-6 mb-12">
 					<div className="max-w-xl">
+						<span className="inline-block mb-4 rounded-full bg-brand-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary">
+							Coming soon
+						</span>
 						<h2 className="text-3xl md:text-4xl font-black text-brand-dark mb-4 tracking-tight">
-							See it in <span className="text-brand-primary">action</span>
+							A first look at <span className="text-brand-primary">version 3.0</span>
 						</h2>
 						<p className="text-gray-600 text-lg">
-							Scripture for how you feel, guided breathwork, the Bible reader and your milestones.
+							A fresh new look, a daily Today tab, guided check-ins, breath prayers and a prayer journal.
 						</p>
 					</div>
 					{/* Tablet toggle temporarily hidden */}

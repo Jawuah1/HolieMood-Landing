@@ -1,23 +1,44 @@
 import { appData } from "../../data/appData";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logoImage from "../../assets/Light-modified-modified.png";
 
 const Header: React.FC = () => {
 	const [scrolled, setScrolled] = useState(false);
+	const [hidden, setHidden] = useState(false);
+	const lastScrollY = useRef(0);
 
 	useEffect(() => {
+		lastScrollY.current = window.scrollY;
+
 		const handleScroll = () => {
-			setScrolled(window.scrollY > 20);
+			const currentY = window.scrollY;
+			const delta = currentY - lastScrollY.current;
+
+			setScrolled(currentY > 20);
+
+			if (currentY <= 20) {
+				setHidden(false);
+			} else if (delta > 8) {
+				setHidden(true);
+			} else if (delta < -8) {
+				setHidden(false);
+			}
+
+			lastScrollY.current = currentY;
 		};
-		window.addEventListener("scroll", handleScroll);
+
+		window.addEventListener("scroll", handleScroll, { passive: true });
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
 
 	return (
-		<header 
+		<header
+			onFocusCapture={() => setHidden(false)}
 			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-				scrolled 
-					? "bg-white/80 backdrop-blur-lg border-b border-gray-100 py-3" 
+				hidden ? "-translate-y-full" : "translate-y-0"
+			} ${
+				scrolled
+					? "bg-white/80 backdrop-blur-lg border-b border-gray-100 py-3"
 					: "bg-transparent py-6"
 			}`}
 		>

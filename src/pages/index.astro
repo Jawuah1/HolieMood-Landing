@@ -4,6 +4,7 @@ import AppHero from "@components/sections/AppHero";
 import Screenshots from "@components/sections/Screenshots";
 import Features from "@components/sections/Features";
 import FAQ from "@components/sections/FAQ";
+import ClosingCTA from "@components/sections/ClosingCTA";
 import Lightbox from "@components/ui/Lightbox";
 import SocialLinks from "@components/social/SocialLinks";
 import { appData } from "../data/appData";
@@ -30,6 +31,7 @@ const {
     <Features features={features} />
 
     <FAQ items={faqs} client:visible />
+    <ClosingCTA storeLinks={storeLinks} />
     <SocialLinks links={socialLinks} />
   </main>
 </Layout>
